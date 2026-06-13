@@ -6,8 +6,8 @@
 
 *他们不是工具，他们是朋友*
 
-[![开发状态](https://img.shields.io/badge/状态-MVP开发中-blue?style=for-the-badge)](https://github.com/BiranSama/mirrorworld)
-[![技术栈](https://img.shields.io/badge/技术栈-Python%20%7C%20FastAPI%20%7C%20React%20Native-green?style=for-the-badge)](https://github.com/BiranSama/mirrorworld)
+[![开发状态](https://img.shields.io/badge/状态-MVP开发中-blue?style=for-the-badge)](https://github.com/BiranSama/mirror-world)
+[![技术栈](https://img.shields.io/badge/技术栈-Python%20%7C%20FastAPI%20%7C%20React%20Native-green?style=for-the-badge)](https://github.com/BiranSama/mirror-world)
 [![LLM](https://img.shields.io/badge/LLM-Claude%20Opus%20%7C%20Sonnet%20%7C%20Haiku-purple?style=for-the-badge)](https://www.anthropic.com)
 
 ---
