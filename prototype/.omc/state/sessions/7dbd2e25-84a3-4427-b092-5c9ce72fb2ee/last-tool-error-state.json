@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"\\n./.project/update_task.sh \\\\\\n  \\\"创建前端原型\\\" \\\\\\n  \\\"单文件HTML原型，包含消息列表、朋友圈、聊天界面\\\" \\\\\\n  \\\"后端API实现\\\"\\n\",\"description\":\"更新任务追踪\"}",
+  "error": "Exit code 127\n/usr/bin/bash: line 8: ./.project/update_task.sh: No such file or directory",
+  "timestamp": "2026-06-11T19:00:08.385Z",
+  "retry_count": 1
+}

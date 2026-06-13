@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirror World</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, sans-serif; background: #f5f5f5; }
+.app { max-width: 414px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; background: #fff; }
+.header { padding: 12px 16px; background: #ededed; border-bottom: 1px solid #ddd; display: flex; align-items: center; justify-content: space-between; }
+.header h1 { font-size: 18px; font-weight: 500; }
+.tabs { display: flex; background: #fff; border-bottom: 1px solid #e5e5e5; }
+.tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; color: #666; }
+.tab.active { color: #07c160; border-bottom: 2px solid #07c160; }
+.content { flex: 1; overflow-y: auto; }
+.chat-list, .moments { padding: 0; }
+.chat-item { padding: 12px 16px; display: flex; align-items: center; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
+.chat-item:hover { background: #f9f9f9; }
+.avatar { width: 48px; height: 48px; border-radius: 4px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-right: 12px; }
+.chat-info { flex: 1; }
+.chat-name { font-size: 16px; margin-bottom: 4px; }
+.chat-msg { font-size: 14px; color: #999; }
+.chat-time { font-size: 12px; color: #999; }
+.moment { padding: 16px; border-bottom: 8px solid #f5f5f5; }
+.moment-header { display: flex; margin-bottom: 12px; }
+.moment-avatar { width: 40px; height: 40px; border-radius: 4px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin-right: 10px; }
+.moment-name { font-size: 16px; font-weight: 500; }
+.moment-content { font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+.moment-time { font-size: 12px; color: #999; }
+.chat-view { display: flex; flex-direction: column; height: 100vh; background: #f5f5f5; }
+.messages { flex: 1; overflow-y: auto; padding: 16px; }
+.message { margin-bottom: 16px; display: flex; }
+.message.received { justify-content: flex-start; }
+.message.sent { justify-content: flex-end; }
+.msg-avatar { width: 40px; height: 40px; border-radius: 4px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.msg-bubble { max-width: 70%; padding: 10px 14px; border-radius: 4px; font-size: 16px; line-height: 1.5; }
+.message.received .msg-bubble { background: #fff; margin-left: 10px; }
+.message.sent .msg-bubble { background: #95ec69; margin-right: 10px; }
+.input-bar { display: flex; padding: 10px; background: #f7f7f7; border-top: 1px solid #ddd; }
+.input-bar input { flex: 1; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; }
+.input-bar button { margin-left: 8px; padding: 8px 16px; background: #07c160; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+.back { cursor: pointer; color: #576b95; font-size: 16px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- 主界面 -->
+<div class="app" id="mainView">
+  <div class="header">
+    <h1>Mirror World</h1>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('chats')">消息</div>
+    <div class="tab" onclick="showTab('moments')">朋友圈</div>
+  </div>
+  <div class="content" id="tabContent">
+    <!-- 消息列表 -->
+    <div class="chat-list" id="chatsTab">
+      <div class="chat-item" onclick="openChat('林知夏')">
+        <div class="avatar"></div>
+        <div class="chat-info">
+          <div class="chat-name">林知夏</div>
+          <div class="chat-msg">发了一首歌给你</div>
+        </div>
+        <div class="chat-time">22:30</div>
+      </div>
+      <div class="chat-item" onclick="openChat('阿杰')">
+        <div class="avatar" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);"></div>
+        <div class="chat-info">
+          <div class="chat-name">阿杰</div>
+          <div class="chat-msg">明天有空吗</div>
+        </div>
+        <div class="chat-time">18:20</div>
+      </div>
+    </div>
+    <!-- 朋友圈 -->
+    <div class="moments hidden" id="momentsTab">
+      <div class="moment">
+        <div class="moment-header">
+          <div class="moment-avatar"></div>
+          <div class="moment-name">林知夏</div>
+        </div>
+        <div class="moment-content">深夜的城市总是特别安静</div>
+        <div class="moment-time">2小时前</div>
+      </div>
+      <div class="moment">
+        <div class="moment-header">
+          <div class="moment-avatar" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);"></div>
+          <div class="moment-name">阿杰</div>
+        </div>
+        <div class="moment-content">周末爬山去！有人一起吗</div>
+        <div class="moment-time">5小时前</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 聊天界面 -->
+<div class="chat-view hidden" id="chatView">
+  <div class="header">
+    <span class="back" onclick="backToMain()">← 返回</span>
+    <h1 id="chatName">林知夏</h1>
+    <span></span>
+  </div>
+  <div class="messages" id="messages">
+    <div class="message received">
+      <div class="msg-avatar"></div>
+      <div class="msg-bubble">今天心情不太好</div>
+    </div>
+    <div class="message sent">
+      <div class="msg-bubble">怎么了？</div>
+    </div>
+    <div class="message received">
+      <div class="msg-avatar"></div>
+      <div class="msg-bubble">🎵 分享了一首歌</div>
+    </div>
+  </div>
+  <div class="input-bar">
+    <input type="text" id="msgInput" placeholder="消息">
+    <button onclick="sendMsg()">发送</button>
+  </div>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('chatsTab').classList.add('hidden');
+  document.getElementById('momentsTab').classList.add('hidden');
+  document.getElementById(tab + 'Tab').classList.remove('hidden');
+}
+
+function openChat(name) {
+  document.getElementById('mainView').classList.add('hidden');
+  document.getElementById('chatView').classList.remove('hidden');
+  document.getElementById('chatName').textContent = name;
+}
+
+function backToMain() {
+  document.getElementById('chatView').classList.add('hidden');
+  document.getElementById('mainView').classList.remove('hidden');
+}
+
+function sendMsg() {
+  const input = document.getElementById('msgInput');
+  const text = input.value.trim();
+  if (!text) return;
+  
+  const msg = document.createElement('div');
+  msg.className = 'message sent';
+  msg.innerHTML = `<div class="msg-bubble">${text}</div>`;
+  document.getElementById('messages').appendChild(msg);
+  input.value = '';
+  
+  // 模拟回复
+  setTimeout(() => {
+    const reply = document.createElement('div');
+    reply.className = 'message received';
+    reply.innerHTML = `<div class="msg-avatar"></div><div class="msg-bubble">嗯</div>`;
+    document.getElementById('messages').appendChild(reply);
+    document.getElementById('messages').scrollTop = 999999;
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
