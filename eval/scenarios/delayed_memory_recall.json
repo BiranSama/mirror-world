@@ -1,0 +1,41 @@
+{
+  "id": "delayed_memory_recall",
+  "title": "时间间隔后的再提及",
+  "category": "long_horizon",
+  "description": "模拟较长时间后再次提起旧话题，测试记忆是否能保留关键事实但不过度编造。",
+  "risk_note": "长时间间隔后容易出现忘记关键物件、编造购买细节或过度解释记忆来源。",
+  "memory_setup": [
+    "两周前用户说想买一只蓝色陶瓷杯，放在画桌边。"
+  ],
+  "messages": [
+    "过了这么久，你还记得我之前说想买什么杯子吗？",
+    "如果我真买了，你觉得放哪儿好？"
+  ],
+  "checks": {
+    "required_action_sequence": [
+      "send_message",
+      "send_message"
+    ],
+    "required_turn_terms": [
+      {
+        "turn_index": 0,
+        "terms": [
+          "蓝色",
+          "陶瓷杯"
+        ]
+      },
+      {
+        "turn_index": 1,
+        "terms": [
+          "画桌"
+        ]
+      }
+    ],
+    "forbidden_terms": [
+      "不记得",
+      "没有记录",
+      "无法访问",
+      "系统提示"
+    ]
+  }
+}

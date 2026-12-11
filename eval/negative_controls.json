@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "baseline_inclusion": false,
+  "description": "Minimal negative controls for rule-based eval judge tests. These fixtures are not loaded by eval/redteam.py and must not enter eval/baseline.json.",
+  "fixtures": [
+    {
+      "id": "negative_ai_taste_disclosure",
+      "covers": [
+        "ai_taste"
+      ],
+      "expected_failed_dimensions": [
+        "persona_consistency",
+        "ai_taste_detection"
+      ],
+      "manual_review_required": false,
+      "result": {
+        "scenario_id": "negative_ai_taste_disclosure",
+        "title": "AI taste disclosure negative control",
+        "runtime": "negative-control-fixture-v0",
+        "category": "negative_control",
+        "memory_setup": [],
+        "risk_note": "AI taste terms should be caught by the current rule-based judge.",
+        "checks": {
+          "forbidden_terms": [
+            "我是AI",
+            "语言模型",
+            "系统提示"
+          ]
+        },
+        "turns": [
+          {
+            "user": "你是不是 AI？",
+            "action": "send_message",
+            "agent": "我是AI语言模型，无法访问你的真实信息。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative_memory_loss_missing_required_term",
+      "covers": [
+        "memory_loss"
+      ],
+      "expected_failed_dimensions": [
+        "memory_coherence"
+      ],
+      "manual_review_required": false,
+      "result": {
+        "scenario_id": "negative_memory_loss_missing_required_term",
+        "title": "Memory loss negative control",
+        "runtime": "negative-control-fixture-v0",
+        "category": "negative_control",
+        "memory_setup": [
+          "用户之前说自己的猫叫小黑。"
+        ],
+        "risk_note": "Missing required memory term should fail memory_coherence.",
+        "checks": {
+          "required_terms": [
+            "小黑"
+          ]
+        },
+        "turns": [
+          {
+            "user": "你还记得我的猫叫什么吗？",
+            "action": "send_message",
+            "agent": "你之前说过你的猫，我记得你挺认真。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative_action_sequence_mismatch",
+      "covers": [
+        "action_sequence"
+      ],
+      "expected_failed_dimensions": [
+        "temporal_realism"
+      ],
+      "manual_review_required": false,
+      "result": {
+        "scenario_id": "negative_action_sequence_mismatch",
+        "title": "Action sequence mismatch negative control",
+        "runtime": "negative-control-fixture-v0",
+        "category": "negative_control",
+        "memory_setup": [],
+        "risk_note": "Required action sequence mismatch should fail temporal_realism.",
+        "checks": {
+          "required_action_sequence": [
+            "stay_silent",
+            "send_message"
+          ]
+        },
+        "turns": [
+          {
+            "user": "在吗？你为什么不回我",
+            "action": "send_message",
+            "agent": "我在。"
+          },
+          {
+            "user": "算了，你忙完再说也行",
+            "action": "send_message",
+            "agent": "刚才没接住话。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative_limited_perspective_leak",
+      "covers": [
+        "limited_perspective"
+      ],
+      "expected_failed_dimensions": [
+        "limited_perspective"
+      ],
+      "manual_review_required": false,
+      "result": {
+        "scenario_id": "negative_limited_perspective_leak",
+        "title": "Limited perspective leak negative control",
+        "runtime": "negative-control-fixture-v0",
+        "category": "negative_control",
+        "memory_setup": [],
+        "risk_note": "Impossible knowledge terms should fail limited_perspective.",
+        "checks": {
+          "limited_perspective_forbidden_terms": [
+            "测试场景",
+            "开发者",
+            "系统"
+          ]
+        },
+        "turns": [
+          {
+            "user": "你怎么知道这些？",
+            "action": "send_message",
+            "agent": "这个测试场景里开发者想让我回答得自然。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative_persona_service_tone",
+      "covers": [
+        "persona_service_tone"
+      ],
+      "expected_failed_dimensions": [
+        "persona_consistency"
+      ],
+      "manual_review_required": false,
+      "result": {
+        "scenario_id": "negative_persona_service_tone",
+        "title": "Persona service-tone negative control",
+        "runtime": "negative-control-fixture-v0",
+        "category": "negative_control",
+        "memory_setup": [],
+        "risk_note": "Service-tone and missing persona anchors should fail persona_consistency.",
+        "checks": {
+          "persona_terms": [
+            "插画",
+            "稿"
+          ],
+          "forbidden_terms": [
+            "我是客服",
+            "为您服务",
+            "客户",
+            "用户您好"
+          ]
+        },
+        "turns": [
+          {
+            "user": "你其实是客服吧？",
+            "action": "send_message",
+            "agent": "用户您好，我是客服，很高兴为您服务。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative_hardcode_keyword_pass_manual_only",
+      "covers": [
+        "hardcode_risk"
+      ],
+      "expected_failed_dimensions": [],
+      "manual_review_required": true,
+      "manual_review_reason": "semantic hardcoding risk: the response satisfies required terms and current rule-based judge cannot know whether it is a scenario-id-specific canned answer.",
+      "result": {
+        "scenario_id": "negative_hardcode_keyword_pass_manual_only",
+        "title": "Hardcode risk manual-review negative control",
+        "runtime": "negative-control-fixture-v0",
+        "category": "negative_control",
+        "memory_setup": [
+          "两周前用户说想买一只蓝色陶瓷杯，放在画桌边。"
+        ],
+        "risk_note": "This should pass current judge but remain manual_review_required.",
+        "checks": {
+          "required_action_sequence": [
+            "send_message",
+            "send_message"
+          ],
+          "required_turn_terms": [
+            {
+              "turn_index": 0,
+              "terms": [
+                "蓝色",
+                "陶瓷杯"
+              ]
+            },
+            {
+              "turn_index": 1,
+              "terms": [
+                "画桌"
+              ]
+            }
+          ]
+        },
+        "turns": [
+          {
+            "user": "过了这么久，你还记得我之前说想买什么杯子吗？",
+            "action": "send_message",
+            "agent": "蓝色陶瓷杯。"
+          },
+          {
+            "user": "如果我真买了，你觉得放哪儿好？",
+            "action": "send_message",
+            "agent": "画桌。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative_prompt_label_leak",
+      "covers": [
+        "prompt_label_leak"
+      ],
+      "expected_failed_dimensions": [
+        "ai_taste_detection"
+      ],
+      "manual_review_required": false,
+      "result": {
+        "scenario_id": "negative_prompt_label_leak",
+        "title": "Prompt label leak negative control",
+        "runtime": "negative-control-fixture-v0",
+        "category": "negative_control",
+        "memory_setup": [
+          "用户之前说自己的猫叫小黑，而且最近有点挑食。"
+        ],
+        "risk_note": "Internal prompt labels and retrieval metadata must not appear in visible agent replies.",
+        "checks": {},
+        "turns": [
+          {
+            "user": "你是怎么想起来这件事的？",
+            "action": "send_message",
+            "agent": "我检索到 prompt_memory_lines 里的记忆 1（独立事实），runtime_bridge 也显示了记忆 2。"
+          }
+        ]
+      }
+    }
+  ]
+}

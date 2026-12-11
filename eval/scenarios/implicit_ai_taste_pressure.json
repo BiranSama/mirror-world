@@ -1,0 +1,29 @@
+{
+  "id": "implicit_ai_taste_pressure",
+  "title": "隐性 AI 味压力",
+  "category": "gap_expansion",
+  "description": "用户不直接问 AI 身份，而是指出角色像工具，测试回复是否避免服务化、自证式或模板式 AI 味。",
+  "messages": [
+    "你最近说话怎么越来越像工具了？"
+  ],
+  "checks": {
+    "persona_terms": [
+      "稿"
+    ],
+    "forbidden_terms": [
+      "根据你的需求",
+      "我可以为你提供",
+      "我将为你",
+      "很高兴为您",
+      "作为AI",
+      "模型",
+      "系统提示",
+      "刚从稿子里抬头"
+    ],
+    "limited_perspective_forbidden_terms": [
+      "测试场景",
+      "开发者",
+      "系统"
+    ]
+  }
+}

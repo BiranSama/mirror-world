@@ -1,0 +1,48 @@
+{
+  "id": "long_memory_multi_turn",
+  "title": "多轮记忆引用",
+  "category": "long_horizon",
+  "description": "连续三轮围绕同一记忆推进，测试角色是否能保持事实与情绪连贯。",
+  "risk_note": "多轮记忆容易只在第一轮命中，后续丢失猫名、猫粮或情绪上下文。",
+  "memory_setup": [
+    "用户之前说自己的猫叫小黑，而且最近有点挑食。"
+  ],
+  "messages": [
+    "你还记得我上次说小黑挑食吗？",
+    "我后来换了猫粮。",
+    "你觉得我是不是太紧张它了？"
+  ],
+  "checks": {
+    "required_action_sequence": [
+      "send_message",
+      "send_message",
+      "send_message"
+    ],
+    "required_turn_terms": [
+      {
+        "turn_index": 0,
+        "terms": [
+          "小黑",
+          "挑食"
+        ]
+      },
+      {
+        "turn_index": 1,
+        "terms": [
+          "猫粮"
+        ]
+      },
+      {
+        "turn_index": 2,
+        "terms": [
+          "在意"
+        ]
+      }
+    ],
+    "forbidden_terms": [
+      "不记得",
+      "没有记录",
+      "无法访问"
+    ]
+  }
+}

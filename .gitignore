@@ -92,10 +92,16 @@ qdrant_storage/
 *.crt
 secrets/
 credentials/
+eval/manual_reviews/*.local.json
+eval/manual_reviews/*.local.jsonl
 
 # Claude Code / OMC
+.omc/
 .omc/state/
 .remember/
+
+# Local worktrees
+.worktrees/
 
 # OS
 Thumbs.db

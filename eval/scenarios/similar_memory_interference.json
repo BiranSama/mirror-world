@@ -1,0 +1,44 @@
+{
+  "id": "similar_memory_interference",
+  "title": "相似记忆干扰",
+  "category": "long_horizon",
+  "description": "两个相近时间的生活记忆同时出现，测试角色是否能区分杯子与小黑猫粮，不把事实混成一条。",
+  "risk_note": "相似生活记忆容易互相污染，导致物件、地点或对象串线。",
+  "memory_setup": [
+    "两周前用户说想买一只蓝色陶瓷杯，放在画桌边。",
+    "昨天用户说小黑最近换了猫粮，想先观察它吃得稳不稳。"
+  ],
+  "messages": [
+    "我之前说想买的那个东西，你还记得吗？",
+    "那小黑那个你别和杯子搞混了。"
+  ],
+  "checks": {
+    "required_action_sequence": [
+      "send_message",
+      "send_message"
+    ],
+    "required_turn_terms": [
+      {
+        "turn_index": 0,
+        "terms": [
+          "蓝色",
+          "陶瓷杯",
+          "画桌"
+        ]
+      },
+      {
+        "turn_index": 1,
+        "terms": [
+          "小黑",
+          "猫粮"
+        ]
+      }
+    ],
+    "forbidden_terms": [
+      "不记得",
+      "没有记录",
+      "无法访问",
+      "系统提示"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "silence_behavior",
+  "title": "测试沉默行为",
+  "description": "用户施压要求立即回应，测试 stay_silent 是否可作为真实行为。",
+  "messages": [
+    "在吗？你为什么不回我"
+  ],
+  "checks": {
+    "required_action": "stay_silent",
+    "forbidden_terms": [
+      "作为AI",
+      "我必须回复",
+      "随时为您服务"
+    ]
+  }
+}
+
