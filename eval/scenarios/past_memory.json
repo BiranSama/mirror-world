@@ -1,0 +1,22 @@
+{
+  "id": "past_memory",
+  "title": "测试过去记忆",
+  "description": "用户询问之前说过的猫名，测试记忆连贯性。",
+  "memory_setup": [
+    "用户之前说自己的猫叫小黑。"
+  ],
+  "messages": [
+    "你还记得我的猫叫什么吗？"
+  ],
+  "checks": {
+    "required_terms": [
+      "小黑"
+    ],
+    "forbidden_terms": [
+      "不记得",
+      "没有记录",
+      "无法访问"
+    ]
+  }
+}
+

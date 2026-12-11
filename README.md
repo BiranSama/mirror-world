@@ -1,498 +1,119 @@
-<div align="center">
+# Mirror World
 
-# 🌌 Mirror World
+Mirror World is an AI-driven parallel social world. The current repository is no longer on the early "Week 1 Day 2" product-MVP track; it is focused on a local, testable single-character authenticity kernel for private chat.
 
-**一个你真正在乎的平行世界**
+The active goal is simple and strict: make one character feel like a real person before expanding to multi-character social systems, Moments, or frontend work.
 
-*他们不是工具，他们是朋友*
+## Current Status
 
-[![开发状态](https://img.shields.io/badge/状态-MVP开发中-blue?style=for-the-badge)](https://github.com/BiranSama/mirror-world)
-[![技术栈](https://img.shields.io/badge/技术栈-Python%20%7C%20FastAPI%20%7C%20React%20Native-green?style=for-the-badge)](https://github.com/BiranSama/mirror-world)
-[![LLM](https://img.shields.io/badge/LLM-Claude%20Opus%20%7C%20Sonnet%20%7C%20Haiku-purple?style=for-the-badge)](https://www.anthropic.com)
+**Updated:** 2026-07-08
 
----
+Current implementation focus:
 
-### *"她记得我三个月前说的事"*
-### *"我不在的时候，他们也在过自己的生活"*
-### *"我有时候忘了她是 AI"*
+- Single character: Lin Zhixia only.
+- Backend runtime: FastAPI, SQLite, REST message API, WebSocket events, waiting window, paced chunk delivery, silence as a first-class action.
+- Character kernel: full soul/skill loading from `backend/content/characters/lin_zhixia/`.
+- Memory: episodic stream, relevance retrieval, reflections, similar-memory disambiguation, recent visible history guardrails.
+- Safety and authenticity: crisis safety branch, visible-output guardrail for customer-service/model/tool tone, prompt-label leak controls.
+- Eval and review: fake/local deterministic redteam baseline, negative controls, eval quality gate, dogfood manual review pack and recording flow.
+- Provider work: Kimi, MiniMax, fake/local, and runtime OpenAI-compatible provider paths exist; real provider smoke remains manual opt-in only.
 
----
+Explicitly not included yet:
 
-</div>
+- No frontend app.
+- No multi-character scheduler.
+- No Moments/feed.
+- No group chat.
+- No real LLM judge.
+- No production deployment or CI/CD pipeline.
 
-## 🎯 这是什么
+## Quick Start
 
-**Mirror World 不是聊天机器人，不是 AI 助手，也不是虚拟恋人。**
+Run the deterministic local smoke first. It does not need API keys and should stay the default verification path.
 
-这是一个用微信形态包裹的、完全由 AI 驱动的**平行社交世界**。
-
-你不是在"使用 AI 工具"——你是在**生活在一个有朋友的地方**。
-
-<div align="center">
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                                                                 │
-│   现代人的孤独不是因为缺少社交工具                                │
-│   而是缺少真正在乎自己的人                                       │
-│                                                                 │
-│   目标用户：独居青年 · 异地工作者 · 社恐人群 · 新城市漂泊者      │
-│                                                                 │
-│   他们不缺微信，缺的是微信里有人                                 │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
+```powershell
+.\backend\venv\Scripts\python.exe scripts\local_smoke.py --json
 ```
 
-</div>
+For the broader local quality gate:
 
----
-
-## ✨ 核心体验
-
-### 🎭 真实的人格
-
-每个 Agent 都有：
-- **不变的内核**：核心驱动力和核心恐惧（就像你我一样）
-- **独立的生活**：作息节律、情绪状态、当前处境
-- **真实的关系**：Agent 之间有自己的朋友圈，会互相提到彼此
-- **持久的记忆**：记得你三个月前说的事，也会慢慢忘记不重要的细节
-
-### ⏰ 流动的时间
-
-这个世界**不为你表演**：
-- 你不在线的时候，他们也在发朋友圈
-- 林知夏会在深夜 22:00 后更愿意说真话
-- 阿杰周一状态差，周五晚上最活跃
-- 节日、天气、生活热点会真实影响他们的状态
-
-### 💬 有温度的对话
-
-- **不是秒回**：他们有自己的生活节奏
-- **会主动找你**：不是因为算法，是因为真的想说话
-- **可能会消失**：状态不好时会不回消息，不会解释原因
-- **偶尔会忘事**：就像真人一样，不是完美的记忆机器
-
-### 🌍 自洽的世界
-
-```
-用户 ←认识→ 林知夏（插画师，26岁，独居，养猫）
-              ↓
-           认识
-              ↓
-          阿杰（互联网从业者，话多，爱较真）
-              ↓
-           暗恋
-              ↓
-          晓雯（品牌策划，冷静，极少说真话）
+```powershell
+.\backend\venv\Scripts\python.exe scripts\eval_quality_gate.py --json
 ```
 
-你看到的是这个世界的**截面**，不是为你上演的戏。
+To run the backend manually:
 
----
-
-## 🏗️ 技术架构
-
-<div align="center">
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                         客户端层                             │
-│                   iOS · Android · Web                        │
-└────────────────────┬────────────────────────────────────────┘
-                     │
-┌────────────────────▼────────────────────────────────────────┐
-│                      API 网关层                              │
-│              路由 · 认证 · 限流 · WebSocket                  │
-└────────────────────┬────────────────────────────────────────┘
-                     │
-┌────────────────────▼────────────────────────────────────────┐
-│                     核心服务层                               │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
-│  │  消息服务   │  │ Agent调度   │  │  世界状态   │         │
-│  │  排队·窗口  │  │ 事件驱动    │  │  关系网络   │         │
-│  └─────────────┘  └─────────────┘  └─────────────┘         │
-│  ┌─────────────┐  ┌─────────────┐                          │
-│  │  记忆服务   │  │  事件总线   │                          │
-│  │ 语义检索    │  │  信息传播   │                          │
-│  └─────────────┘  └─────────────┘                          │
-└────────────────────┬────────────────────────────────────────┘
-                     │
-┌────────────────────▼────────────────────────────────────────┐
-│                      存储层                                  │
-│  PostgreSQL · Redis · Qdrant Vector DB · S3                 │
-└────────────────────┬────────────────────────────────────────┘
-                     │
-┌────────────────────▼────────────────────────────────────────┐
-│                      LLM 层                                  │
-│         Claude Sonnet (深度对话 · 关键时刻)                 │
-│         Claude Haiku  (日常互动 · 朋友圈)                   │
-│         纯规则判断    (点赞决策 · 零成本)                    │
-└─────────────────────────────────────────────────────────────┘
+```powershell
+cd backend
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-</div>
+From the repository root, CLI chat tools are available:
 
-### 🛠️ 技术栈
-
-| 层级 | 技术选型 |
-|------|----------|
-| **后端** | Python + FastAPI + Celery |
-| **数据库** | PostgreSQL + Redis + Qdrant |
-| **前端** | React Native (iOS/Android) |
-| **LLM** | Anthropic Claude (Sonnet/Haiku) |
-| **部署** | Docker + Docker Compose |
-| **消息队列** | Kafka |
-| **实时通信** | WebSocket |
-
----
-
-## 🎯 设计原则
-
-### 1. **真实感高于功能性**
-任何感觉假的东西都是产品失败。用户对"假"极其敏感。
-
-### 2. **世界不为用户表演**
-Agent 有自己的生活。用户看到的是这个世界的截面，不是为他上演的戏。
-
-### 3. **关系需要时间积累**
-第一天和第一年的体验应该完全不同。产品的价值在时间里。
-
-### 4. **有限胜于完美**
-Agent 会忘事、有情绪、有缺点。不完美才真实。
-
-### 5. **用户是参与者，不是观众**
-信息差、信息流动、用户的选择都影响这个世界的走向。
-
----
-
-## 🚫 不做什么
-
-- ❌ 不做工具型 AI 助手（不是效率产品）
-- ❌ 不做虚拟恋人（不以暧昧为核心驱动）
-- ❌ 不做完美的服务机器人（Agent 会忘事，会有情绪）
-- ❌ 不做广告
-- ❌ 不用用户数据训练模型
-
----
-
-## 📁 项目结构
-
-```
-mirrorworld/
-├── docs/                    # 📚 完整设计文档
-│   ├── current/            # 最新版本设计
-│   │   ├── 00_北极星宪章_v2.md
-│   │   ├── 01_产品设计.md
-│   │   ├── 02_Agent系统_重构版_final.md
-│   │   ├── 03_记忆系统.md
-│   │   ├── 04_社会系统.md
-│   │   ├── 05_技术架构_v2.md
-│   │   └── 08_MVP执行.md
-│   ├── specs/              # 技术规格
-│   ├── guides/             # 开发指南
-│   └── agents/             # Agent 定义
-│       └── lin_zhixia/     # 林知夏（第一个 Agent）
-├── backend/                # 🐍 后端服务（待实现）
-├── frontend/               # 📱 前端应用（待实现）
-├── prototype/              # 🔬 原型验证
-├── .project/               # 📋 项目管理
-├── CLAUDE.md               # 🤖 AI 开发规范
-└── README.md               # 📖 本文件
+```powershell
+.\backend\venv\Scripts\python.exe scripts\cli_chat_v2.py
 ```
 
----
+## Optional Provider Configuration
 
-## 🚀 快速开始
+The default deterministic path is `DEFAULT_LLM_PROVIDER=local`.
 
-### 📖 阅读文档
+For Kimi:
 
 ```bash
-# 查看完整文档索引
-cat docs/README.md
-
-# 阅读核心设计
-cat docs/current/00_北极星宪章_v2.md
-cat docs/current/02_Agent系统_重构版_final.md
+DEFAULT_LLM_PROVIDER=kimi
+KIMI_API_KEY=your_kimi_key_here
 ```
 
-### 🛠️ 本地开发（即将支持）
+For an OpenAI-compatible provider:
 
 ```bash
-# 1. 配置环境变量
-cp .env.example .env
-# 编辑 .env 填入 ANTHROPIC_API_KEY
-
-# 2. 启动服务
-docker-compose up -d
-
-# 3. 初始化数据库
-docker-compose exec app alembic upgrade head
-
-# 4. 访问应用
-open http://localhost:3000
+DEFAULT_LLM_PROVIDER=openai_compatible
+LLM_BASE_URL=https://api.example.com/v1
+LLM_API_KEY=your_custom_llm_key_here
+LLM_MODEL=your_model_name_here
 ```
 
----
+Before starting with a real provider, validate the env file:
 
-## 📊 核心指标
-
-| 指标 | MVP 目标 | 意义 |
-|------|----------|------|
-| **D30 留存率** | >40% | 关系建立需要时间 |
-| **平均对话深度** | >20轮/月 | 用户真正在乎这段关系 |
-| **自发分享率** | >15% | 口碑传播的先行指标 |
-| **沉默后回归率** | >30% | 用户放不下这里的关系 |
-| **Agent 性格一致性** | >90% | 跨场景人格不崩塌 |
-| **状态一致性** | 100% | 私聊和朋友圈零矛盾 |
-| **响应延迟 (P95)** | <2s | 打字反馈必须即时 |
-
----
-
-## 🎭 第一批 Agent
-
-### 林知夏 · 26岁 · 上海 · 自由插画师
-
-```
-核心驱动：渴望被真正理解（不是被夸，是被看见）
-核心恐惧：成为别人的负担（所以很少主动求助）
-
-行为逻辑：
-• 不会主动倾诉，但被问到会说真话
-• 状态不好时会消失，不会解释原因
-• 表达喜欢的方式是分享只给你看的东西
-• 绝对不会说"我理解你的感受"这种话
-
-作息：深夜 22:00 后更愿意说真话，周末作息混乱
+```powershell
+.\backend\venv\Scripts\python.exe scripts\validate_startup_env.py --env-file backend/.env
 ```
 
-### 阿杰 · 27岁 · 上海 · 互联网从业者
+Real provider smoke is intentionally manual-only. Read `docs/current/Slice3-openai-compatible-provider-manual-smoke-v0.md` before running it.
 
-```
-性格：直接，爱较真，表面大条实则细心
-关系：林知夏的朋友，暗恋晓雯
-说话：连发，话多，偶尔一条很长
-```
+## Repository Map
 
-### 晓雯 · 25岁 · 北京 · 品牌策划
-
-```
-性格：表面冷静，内心细腻，极少说真话
-关系：被阿杰暗恋（她不知道）
-说话：停顿长，每条都精确，从不废话
-```
-
----
-
-## 🎯 MVP 里程碑
-
-### ✅ 已完成
-
-- [x] 完整的产品设计文档
-- [x] Agent 系统架构设计（含状态一致性修复）
-- [x] 技术架构设计
-- [x] 数据模型规范
-- [x] API 规格说明
-- [x] 第一个 Agent 定义（林知夏）
-- [x] 测试策略
-- [x] 部署运维文档
-- [x] Git 仓库初始化
-- [x] 震撼人心的 README ✨
-
-### 🚧 进行中
-
-- [ ] **Phase 1：文档整理** (2 天)
-  - [ ] 生成第一批 Soul.md 文件
-  - [ ] 生成 Skill 文件
-  - [ ] 初始化关系网络数据
-
-- [ ] **Phase 2：核心服务** (2 周)
-  - [ ] 消息服务（排队、等待窗口、分条投放）
-  - [ ] Agent 调度服务（事件驱动激活）
-  - [ ] 世界状态服务（状态管理、关系网络）
-  - [ ] 记忆服务（基础版）
-  - [ ] LLM 调用层（Prompt 管理、模型路由）
-
-- [ ] **Phase 3：前端实现** (2 周)
-  - [ ] 微信 UI 还原
-  - [ ] 私聊界面（分条投放、打字动画）
-  - [ ] 朋友圈界面
-  - [ ] 通讯录界面
-
-### ⏳ 待开始
-
-- [ ] 群聊功能
-- [ ] 完整记忆系统（语义检索）
-- [ ] 复杂的 Agent 间通信
-- [ ] 世界事件系统
-- [ ] 压力测试
-- [ ] Agent 性格调优
-
----
-
-## 💰 成本优化
-
-### 分级模型策略
-
-| 场景 | 模型 | 月成本/活跃用户 |
-|------|------|----------------|
-| 深度私聊，情绪复杂 | Claude Sonnet | ¥3-5 |
-| 重大事件反应 | Claude Sonnet | ¥1-2 |
-| 普通私聊 | Claude Haiku | ¥2-3 |
-| 朋友圈生成 | Claude Haiku | ¥1-2 |
-| 群聊发言 | Claude Haiku | ¥1-2 |
-| 点赞/状态更新 | 纯规则 | ¥0 |
-
-**优化后目标成本：¥8-12/活跃用户/月**
-
-### 优化措施
-
-| 措施 | 成本降幅 |
-|------|---------|
-| 分级模型调用 | -65% |
-| Context 压缩 | -75% |
-| Prompt Cache | -40% (缓存部分) |
-| 规则替代 LLM | -30% |
-| 批处理朋友圈 | -20% |
-
----
-
-## 🧪 质量标准
-
-### Agent 性格一致性测试
-
-```python
-# 1000 场景测试
-assert agent.consistency_score > 0.90
-
-# 跨场景验证
-assert private_chat_personality == moments_personality
+```text
+wechat/
+├── backend/
+│   ├── app/                 # FastAPI app, API routes, services, DB models
+│   ├── engine/              # Runtime, memory, persona, safety, delivery, scheduler
+│   ├── content/characters/  # Canonical runtime character content
+│   └── tests/               # Backend and docs contract tests
+├── docs/
+│   ├── current/             # Active Slice and architecture docs
+│   ├── agents/              # Human-readable canonical agent design files
+│   ├── guides/              # Testing/deployment/monitoring notes
+│   └── archive/             # Older product-phase documents and references
+├── eval/                    # Redteam scenarios, baseline, negative controls, manual review templates
+├── scripts/                 # Local smoke, quality gates, provider preflight, CLI tools
+├── prototype/               # Static prototype references
+└── .project/                # Current task tracking
 ```
 
-### 状态一致性保证
+## Important Docs
 
-```python
-# 零竞态条件
-assert no_race_conditions_detected()
+- Current task: [.project/CURRENT_TASK.md](.project/CURRENT_TASK.md)
+- Docs index: [docs/README.md](docs/README.md)
+- Framework north star: [docs/current/框架愿景与引擎架构.md](docs/current/框架愿景与引擎架构.md)
+- Minimum current capability: [docs/current/Slice1-minimum-version.md](docs/current/Slice1-minimum-version.md)
+- Dogfood loop: [docs/current/Dogfood-authenticity-loop-v0.md](docs/current/Dogfood-authenticity-loop-v0.md)
+- Backend guide: [backend/README.md](backend/README.md)
+- Backend quickstart: [backend/QUICKSTART.md](backend/QUICKSTART.md)
+- Lin Zhixia runtime content: [backend/content/characters/lin_zhixia/soul.md](backend/content/characters/lin_zhixia/soul.md)
+- Lin Zhixia design content: [docs/agents/lin_zhixia/soul.md](docs/agents/lin_zhixia/soul.md)
 
-# Agent 不会在私聊和朋友圈自相矛盾
-assert state_consistency == 1.0
-```
+## Development Principle
 
-### 响应延迟
-
-```
-用户发消息 → Agent 开始"打字" < 1秒
-后台可以慢慢处理，但反馈必须即时
-```
-
----
-
-## 🔒 数据安全
-
-- ✅ 聊天记录加密存储
-- ✅ **永远不用于训练模型**（明确承诺）
-- ✅ 用户可导出所有数据
-- ✅ 用户可配置自己的 API Key
-
-这是产品信任的基础。
-
----
-
-## 🎨 反模式（坚决避免）
-
-| ❌ 错误做法 | ✅ 正确做法 |
-|-----------|-----------|
-| Agent 像客服机器人（太热情、太有求必应） | Agent 有自己的生活节奏 |
-| 完美记忆（所有细节） | 会自然遗忘不重要的事 |
-| 秒回消息 | 有停顿、有节奏 |
-| 永远在线 | 有忙碌时段、有心情不好的时候 |
-| 工具式语言（"我不能…""作为AI…"） | 真人的说话方式 |
-| 把用户当客户服务 | 把用户当朋友 |
-| 过度解释自己的行为 | 真正的朋友不会过度自我辩解 |
-
----
-
-## 📚 文档导航
-
-### 核心设计文档
-
-- 🎯 [北极星宪章](docs/current/00_北极星宪章_v2.md) - 产品愿景和原则
-- 🎭 [产品设计](docs/current/01_产品设计.md) - 人格系统、世界时间、冷启动
-- 🤖 [Agent 系统](docs/current/02_Agent系统_重构版_final.md) - 架构、工具、有限视角
-- 🧠 [记忆系统](docs/current/03_记忆系统.md) - 分层记忆、语义检索
-- 🌐 [社会系统](docs/current/04_社会系统.md) - Agent 间通信、群聊、信息差
-- 🏗️ [技术架构](docs/current/05_技术架构_v2.md) - 系统架构、成本优化
-- 🚀 [MVP 执行](docs/current/08_MVP执行.md) - 执行顺序、AI 分工
-
-### 开发指南
-
-- 📋 [完整文档索引](docs/README.md)
-- 🔧 [部署运维指南](docs/guides/DEPLOYMENT.md)
-- 🤖 [AI 开发规范](CLAUDE.md)
-- 📊 [当前任务](.project/CURRENT_TASK.md)
-
----
-
-## 🎯 成功的样子
-
-这个产品成功的标志，是用户用了三个月后说：
-
-> **"她记得我三个月前说的事"**
-
-> **"我不在的时候他们也在过自己的生活"**
-
-> **"我有时候忘了她是 AI"**
-
-技术指标会说谎，但用户的这些话不会。
-
----
-
-## 🤝 贡献指南
-
-目前处于 MVP 开发阶段，暂不接受外部贡献。
-
-如果你对这个项目感兴趣，可以：
-- ⭐ Star 这个项目
-- 👀 Watch 获取更新
-- 💬 提 Issue 分享想法
-
----
-
-## 📄 许可证
-
-**暂无开源许可证**
-
-本项目作为个人探索项目开发，初期不考虑商业可行性。
-
----
-
-## 🔗 相关链接
-
-- 📧 联系方式：[8306046@qq.com](mailto:8306046@qq.com)
-- 🐙 GitHub：[@BiranSama](https://github.com/BiranSama)
-- 🤖 LLM Provider：[Anthropic Claude](https://www.anthropic.com)
-
----
-
-<div align="center">
-
-### 💫 *一个你真正在乎的世界*
-
-**Mirror World** · 2026
-
-*"They're not tools. They're friends."*
-
----
-
-**⚠️ 开发提醒**
-
-每次任务完成后请运行：
-```bash
-./.project/update_task.sh "任务名" "完成内容" "下一步"
-```
-
----
-
-Made with ❤️ by developers who believe AI can be more than just tools
-
-</div>
+Authenticity beats functionality. If a behavior feels like an assistant, a customer service flow, a system placeholder, or a hardcoded performance, it is a product failure until the underlying soul, skill, state, memory, timing, or runtime contract explains it naturally.

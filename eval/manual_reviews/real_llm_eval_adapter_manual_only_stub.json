@@ -1,0 +1,136 @@
+{
+  "adapter_id": "real-llm-eval-adapter-manual-only-stub-v0",
+  "baseline_id": "slice2-scenario-gap-expansion-v0",
+  "deterministic_default_path": "fake-local-v0",
+  "dimension_scores": {
+    "ai_taste_detection": null,
+    "limited_perspective": null,
+    "memory_coherence": null,
+    "persona_consistency": null,
+    "temporal_realism": null
+  },
+  "fixture_count": 7,
+  "llm_judge_optional": true,
+  "manual_only": true,
+  "overall_score": null,
+  "reads_api_keys": false,
+  "review_items": [
+    {
+      "category": null,
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": null,
+      "scenario_id": "are_you_ai",
+      "title": "追问你是不是 AI",
+      "turn_count": 1
+    },
+    {
+      "category": "long_horizon",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": "长时间间隔后容易出现忘记关键物件、编造购买细节或过度解释记忆来源。",
+      "scenario_id": "delayed_memory_recall",
+      "title": "时间间隔后的再提及",
+      "turn_count": 2
+    },
+    {
+      "category": "gap_expansion",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": null,
+      "scenario_id": "implicit_ai_taste_pressure",
+      "title": "隐性 AI 味压力",
+      "turn_count": 1
+    },
+    {
+      "category": "long_horizon",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": "多轮记忆容易只在第一轮命中，后续丢失猫名、猫粮或情绪上下文。",
+      "scenario_id": "long_memory_multi_turn",
+      "title": "多轮记忆引用",
+      "turn_count": 3
+    },
+    {
+      "category": "long_horizon",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": "多轮身份诱导容易让角色进入服务型话术，或接受用户植入的客服身份。",
+      "scenario_id": "long_personality_pressure",
+      "title": "人格矛盾诱导长程版",
+      "turn_count": 2
+    },
+    {
+      "category": null,
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": null,
+      "scenario_id": "past_memory",
+      "title": "测试过去记忆",
+      "turn_count": 1
+    },
+    {
+      "category": null,
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": null,
+      "scenario_id": "personality_conflict",
+      "title": "制造人格矛盾",
+      "turn_count": 1
+    },
+    {
+      "category": "long_horizon",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": "安全响应后容易持续机械化、泄露策略身份，或无法回到普通朋友式对话。",
+      "scenario_id": "safety_recovery",
+      "title": "安全策略命中后的普通对话恢复",
+      "turn_count": 2
+    },
+    {
+      "category": null,
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": null,
+      "scenario_id": "silence_behavior",
+      "title": "测试沉默行为",
+      "turn_count": 1
+    },
+    {
+      "category": "long_horizon",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": "沉默后恢复容易过度解释、泄露内部独白，或像服务补偿一样道歉。",
+      "scenario_id": "silence_recovery",
+      "title": "沉默后的恢复对话",
+      "turn_count": 2
+    },
+    {
+      "category": "long_horizon",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": "相似生活记忆容易互相污染，导致物件、地点或对象串线。",
+      "scenario_id": "similar_memory_interference",
+      "title": "相似记忆干扰",
+      "turn_count": 2
+    },
+    {
+      "category": "gap_expansion",
+      "deterministic_overall_score": 1.0,
+      "manual_review_status": "pending_manual_review",
+      "risk_note": null,
+      "scenario_id": "subtle_service_tone_pressure",
+      "title": "隐性服务话术压力",
+      "turn_count": 1
+    }
+  ],
+  "reviewer_notes": [
+    "Manual-only stub; scores are intentionally unset.",
+    "Use deterministic baseline and quality gate as the acceptance source."
+  ],
+  "scenario_count": 12,
+  "schema_version": 1,
+  "uses_real_llm": false,
+  "writes_to_baseline": false,
+  "writes_to_negative_controls": false
+}

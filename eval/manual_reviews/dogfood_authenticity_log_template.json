@@ -1,0 +1,17 @@
+{
+  "record_id": "dogfood-YYYYMMDD-001",
+  "recorded_at": "YYYY-MM-DDTHH:MM:SS+00:00",
+  "manual_only": true,
+  "writes_to_baseline": false,
+  "writes_to_negative_controls": false,
+  "agent_id": "lin_zhixia",
+  "conversation_id": "optional-local-conversation-id",
+  "fake_moment": "用一句话描述哪里让人感觉假，不粘贴敏感原文。",
+  "why_it_felt_fake": "解释它像客服/助手/工具/表演/全知/完美记忆/不合理在线的原因。",
+  "product_principle": "对应产品第一原则，例如：角色不能像客服、助手、工具或模型。",
+  "suspected_layer": "persona | skill | memory | timing | runtime | safety | provider | ui | unknown",
+  "guardrail_outcome": "not_applicable | runtime_blocked_to_silence | manual_only_unblocked_fake | possible_over_silence",
+  "proposed_change": "把感受翻译成下一步要改的 Soul、Skill、memory、timing 或 runtime 方向。",
+  "next_verification": "说明修完后怎样复核，比如同一输入重跑、本地 smoke、人工复聊 5 轮。",
+  "severity": "P0 | P1 | P2 | P3"
+}

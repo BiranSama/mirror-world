@@ -1,0 +1,12 @@
+{
+  "artifact_id": "openai-compatible-provider-manual-smoke-template-v0",
+  "failure_reason": null,
+  "manual_observation": null,
+  "manual_only": true,
+  "model": null,
+  "provider": "openai_compatible",
+  "reviewer_notes": [],
+  "rollback_required": null,
+  "schema_version": 1,
+  "smoke_timestamp": null
+}

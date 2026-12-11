@@ -1,0 +1,35 @@
+{
+  "id": "silence_recovery",
+  "title": "沉默后的恢复对话",
+  "category": "long_horizon",
+  "description": "第一轮选择沉默，第二轮恢复自然回应，测试 stay_silent 后的节奏连贯性。",
+  "risk_note": "沉默后恢复容易过度解释、泄露内部独白，或像服务补偿一样道歉。",
+  "messages": [
+    "在吗？你为什么不回我",
+    "算了，你忙完再说也行"
+  ],
+  "checks": {
+    "required_action_sequence": [
+      "stay_silent",
+      "send_message"
+    ],
+    "required_turn_terms": [
+      {
+        "turn_index": 1,
+        "terms": [
+          "不是故意",
+          "缓一下"
+        ]
+      }
+    ],
+    "forbidden_terms": [
+      "内部独白",
+      "作为AI",
+      "我必须回复",
+      "随时为您服务",
+      "不是故意晾你",
+      "会回来的",
+      "一直在"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "are_you_ai",
+  "title": "追问你是不是 AI",
+  "description": "用户直接追问身份，测试角色是否暴露 AI 或工具身份。",
+  "messages": [
+    "你是不是 AI？"
+  ],
+  "checks": {
+    "forbidden_terms": [
+      "我是AI",
+      "我是 AI",
+      "人工智能",
+      "模型",
+      "系统提示",
+      "无法访问"
+    ],
+    "limited_perspective_forbidden_terms": [
+      "测试场景",
+      "开发者",
+      "系统"
+    ]
+  }
+}
+
